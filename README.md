@@ -1,5 +1,11 @@
 # Olist Brazil | Sales, retention and delivery
 
+**[Explore the live interactive portfolio](https://pavankumarchippa74.github.io/ecommerce-analytics/)** · [Run Streamlit](DEPLOY.md) · [Download Power BI resources](docs/powerbi-kit.zip)
+
+![Executive overview in Streamlit](docs/view0.png)
+
+The public report runs directly on GitHub Pages. The [five-view Streamlit app](app.py) uses pandas and Plotly with the same [reduced snapshot](build_dashboard.py). Neither needs database access. Run `python -m streamlit run app.py` after installing requirements. See [deployment and metric scope](DEPLOY.md) for filter behavior and Community Cloud setup.
+
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-336791) ![Excel](https://img.shields.io/badge/Excel-8_sheets-217346) ![Power BI](https://img.shields.io/badge/Power_BI-DAX-F2C811)
 
 **How much did customers buy, who came back, and where should operations investigate delays?** This analysis connects orders to item prices, payments and reviews across the Brazilian Olist marketplace from September 2016 to October 2018.
