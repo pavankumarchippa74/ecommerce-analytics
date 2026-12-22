@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olist Brazil · Chippa Pavan Kumar</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7f8;color:#102f49;font:16px/1.55 system-ui}main,nav,section{max-width:1180px;margin:auto;padding:32px 5%}nav,.row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}header{background:#102f49;color:white}header a{color:#a4eee0}a{color:#086962;font-weight:650;text-underline-offset:4px}h1,h2{line-height:1.07;letter-spacing:-.045em;margin:18px 0}h1{font-size:clamp(44px,6vw,84px)}h2{font-size:clamp(30px,4vw,48px)}p{max-width:66ch}small{font-weight:bold;letter-spacing:.14em;color:#087f79}header small{color:#8be1d0}main{padding-top:52px;padding-bottom:65px}main p{color:#d2e2ea;font-size:19px}button,select,.cta{font:inherit;color:inherit;border:1px solid #cadadd;border-radius:8px;padding:10px 15px;background:white;cursor:pointer;max-width:100%}.cta{display:inline-block;background:#8be1d0;color:#102f49;text-decoration:none;font-weight:700;margin:12px 18px 0 0;border:none}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:14px;margin:18px 0}article{padding:20px;border:1px solid #dae5e8;border-radius:14px;background:white;min-width:0}strong{display:block;font-size:clamp(19px,2vw,26px);letter-spacing:-.04em}label{font-size:14px;font-weight:bold}select{display:block;width:100%;margin-top:6px}#bars div{margin:9px 0;font-size:14px}i{display:block;height:9px;border-radius:4px;background:#087f79}img{width:100%;border-radius:12px;box-shadow:0 12px 34px #17395319;margin-top:20px}button[aria-pressed=true],button:hover{background:#133853;color:white}footer{padding:40px 6%;text-align:center;font-size:14px}#tabs{display:flex;gap:6px;flex-wrap:wrap}.muted{color:#496475;font-size:14px}section{scroll-margin-top:12px}
+</style></head>
+<body><header><nav><b>Chippa Pavan Kumar</b><a href="https://github.com/pavankumarchippa74/ecommerce-analytics">GitHub repository ↗</a></nav>
+<main><small>DATA ANALYTICS &nbsp; / &nbsp; BRAZIL &nbsp; / &nbsp; 2016–2018</small>
+<h1>Inside Olist’s<br>99,441 orders</h1>
+<p>Where did customers spend the most? How often did they return? Explore sales, buying habits and the delivery experience across Brazil.</p>
+<a class="cta" href="#explore">Explore the data ↓</a><a href="#gallery">Streamlit screenshots</a></main></header>
+<section id="explore"><small>01 &nbsp; / &nbsp; INTERACTIVE REPORT</small><h2>Explore the marketplace</h2>
+<p>Filter the public snapshot in your browser. Sales cover delivered items. Order counts include every matching status.</p>
+<div class="grid"><label>Year<select id="year"><option value="">All years</option></select></label><label>State<select id="state"><option value="">All states</option></select></label><label>Category<select id="category"><option value="">All categories</option></select></label><label>Breakdown<select id="mode"><option>Monthly revenue</option><option>Top states</option><option>Top categories</option><option>Customer frequency</option><option>Delivery outcomes</option><option>Payment methods</option></select></label></div>
+<button id="reset">Reset filters</button><div class="grid" id="cards" aria-live="polite">Loading data…</div>
+<article><b id="heading"></b><div id="bars"></div></article>
+<p class="muted">Payments include whole delivered orders containing the selected items. Repeat purchases are counted within the selection. Unknown delivery dates are excluded from punctuality. August 2018 is incomplete for delivered sales.</p></section>
+<section><small>02 &nbsp; / &nbsp; FINDINGS</small><h2>Where service falls behind</h2><div class="grid">
+<article><strong>15.17 days</strong>Interstate delivery took nearly twice as long as same-state delivery at 7.95 days. Compare carriers on similar routes.</article>
+<article><strong>2.02 stars</strong>Late orders averaged 2.27 stars against 4.29 for on-time deliveries. Test earlier delay notifications.</article>
+<article><strong>3.00% repeat</strong>Only 2,801 buyers returned within the sample. Compare equal follow-up periods before evaluating retention.</article></div></section>
+<section id="gallery"><small>03 &nbsp; / &nbsp; STREAMLIT</small><h2>Five dashboard views</h2><div id="tabs"></div><a id="full" href="view0.png"><img id="preview" src="view0.png" alt="Streamlit executive overview"></a></section>
+<section><small>04 &nbsp; / &nbsp; PROJECT FILES</small><h2>Behind the analysis</h2>
+<p>Python and pandas prepare the tables. PostgreSQL validates relationships and reconciles payments. Excel, Power BI, DAX, Streamlit and Plotly support reporting.</p>
+<p><a href="powerbi-kit.zip" download>Download Power BI kit ↓</a> · DAX, theme and model guide. The original PBIX stays private.</p>
+<p><a id="streamlit" href="https://github.com/pavankumarchippa74/ecommerce-analytics/blob/main/DEPLOY.md">Run the Streamlit app</a></p></section>
+<footer>Adapted from <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Olist Brazil</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></footer>
+<script src="explore.js"></script></body></html>
