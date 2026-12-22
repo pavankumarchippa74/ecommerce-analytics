@@ -1,0 +1,127 @@
+﻿DEFINE
+MEASURE 'customers'[Average Revenue per Customer] = DIVIDE([Total Revenue], [Total Customers], 0)
+
+MEASURE 'payments'[Total Payment Value] = CALCULATE(SUM(payments[payment_value]), orders[order_status] = "delivered")
+
+MEASURE 'KPI_Measures'[Total Orders] = DISTINCTCOUNT(orders[order_id])
+
+MEASURE 'KPI_Measures'[Delivered Orders] = CALCULATE(
+    [Total Orders],
+    orders[order_status] = "delivered"
+)
+
+MEASURE 'KPI_Measures'[Total Revenue] = CALCULATE(
+    SUM(order_items[price]),
+    orders[order_status] = "delivered"
+)
+
+MEASURE 'KPI_Measures'[Total Customers] = CALCULATE(
+    DISTINCTCOUNT(customers[customer_unique_id]),
+    orders[order_status] = "delivered"
+)
+
+MEASURE 'KPI_Measures'[Average Order Value] = DIVIDE(
+    [Total Revenue],
+    CALCULATE(
+        DISTINCTCOUNT(order_items[order_id]),
+        orders[order_status] = "delivered"
+    ),
+    0
+)
+
+MEASURE 'KPI_Measures'[Delivery Success Rate] = DIVIDE(
+    [Delivered Orders],
+    [Total Orders],
+    0
+)
+
+MEASURE 'KPI_Measures'[Average Review Score] = AVERAGE(reviews[review_score])
+
+MEASURE 'KPI_Measures'[Average Delivery Days] = CALCULATE(
+    AVERAGE(orders[delivery_days]),
+    orders[order_status] = "delivered"
+)
+
+MEASURE 'KPI_Measures'[On Time Delivery Rate] = DIVIDE(
+    CALCULATE(
+        [Delivered Orders],
+        orders[delivery_status] = "On Time"
+    ),
+    CALCULATE(
+        [Delivered Orders],
+        orders[delivery_status] IN {"On Time", "Late"}
+    ),
+    0
+)
+
+MEASURE 'KPI_Measures'[Previous Month Revenue] = IF(HASONEVALUE('Calendar'[Year_Month]), CALCULATE(
+    [Total Revenue],
+    DATEADD('Calendar'[Date], -1, MONTH)
+))
+
+MEASURE 'KPI_Measures'[Monthly Revenue Growth] = IF(NOT ISBLANK([Total Revenue]), DIVIDE([Total Revenue] - [Previous Month Revenue], [Previous Month Revenue]))
+
+MEASURE 'KPI_Measures'[Previous Year Revenue] = IF(HASONEVALUE('Calendar'[Year]), CALCULATE(
+    [Total Revenue],
+    SAMEPERIODLASTYEAR('Calendar'[Date])
+))
+
+MEASURE 'KPI_Measures'[YoY Revenue Growth] = IF(NOT ISBLANK([Total Revenue]), DIVIDE([Total Revenue] - [Previous Year Revenue], [Previous Year Revenue]))
+
+MEASURE 'KPI_Measures'[Repeat Customers] = COUNTROWS(
+    FILTER(
+        VALUES(customers[customer_unique_id]),
+        CALCULATE([Delivered Orders]) >= 2
+    )
+)
+
+MEASURE 'KPI_Measures'[Repeat Customer Rate] = DIVIDE(
+    [Repeat Customers],
+    [Total Customers],
+    0
+)
+
+MEASURE 'KPI_Measures'[One Time Customers] = [Total Customers] - [Repeat Customers]
+
+MEASURE 'KPI_Measures'[Cancelled Orders] = CALCULATE(
+    [Total Orders],
+    orders[order_status] = "canceled"
+)
+
+MEASURE 'KPI_Measures'[Cancellation Rate] = DIVIDE(
+    [Cancelled Orders],
+    [Total Orders],
+    0
+)
+
+MEASURE 'KPI_Measures'[Total Products Sold] = CALCULATE(
+    COUNTROWS(order_items),
+    orders[order_status] = "delivered"
+)
+
+MEASURE 'KPI_Measures'[Average Delivery Time] = [Average Delivery Days]
+
+EVALUATE ROW(
+    "Average Revenue per Customer", [Average Revenue per Customer],
+    "Total Payment Value", [Total Payment Value],
+    "Total Orders", [Total Orders],
+    "Delivered Orders", [Delivered Orders],
+    "Total Revenue", [Total Revenue],
+    "Total Customers", [Total Customers],
+    "Average Order Value", [Average Order Value],
+    "Delivery Success Rate", [Delivery Success Rate],
+    "Average Review Score", [Average Review Score],
+    "Average Delivery Days", [Average Delivery Days],
+    "On Time Delivery Rate", [On Time Delivery Rate],
+    "Previous Month Revenue", [Previous Month Revenue],
+    "Monthly Revenue Growth", [Monthly Revenue Growth],
+    "Previous Year Revenue", [Previous Year Revenue],
+    "YoY Revenue Growth", [YoY Revenue Growth],
+    "Repeat Customers", [Repeat Customers],
+    "Repeat Customer Rate", [Repeat Customer Rate],
+    "One Time Customers", [One Time Customers],
+    "Cancelled Orders", [Cancelled Orders],
+    "Cancellation Rate", [Cancellation Rate],
+    "Total Products Sold", [Total Products Sold],
+    "Average Delivery Time", [Average Delivery Time]
+)

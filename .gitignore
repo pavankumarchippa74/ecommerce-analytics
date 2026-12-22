@@ -1,0 +1,14 @@
+.audit/
+data/
+venv/
+.venv/
+.env*
+!.env.example
+__pycache__/
+*.pyc
+*.pbix
+*.log
+~$*
+test_python.py
+.ipynb_checkpoints/
+.vscode/
